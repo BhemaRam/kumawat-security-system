@@ -26,7 +26,7 @@ window.SITE = {
   ],
   places: ["Ghar", "Dukaan", "Office", "Society", "School", "Factory"],
   // "Kahan lagate hain" ki photos. Jiski photo nahi, wahan logo dikhega.
-  placeImages: { Ghar: "images/ghar.jpg", Dukaan: "images/dukaan.jpg", Society: "images/society.jpg", School: "images/school.jpg", Factory: "images/factory.jpg" },
+  placeImages: { Ghar: "images/ghar.jpg", Dukaan: "images/dukaan.jpg", Office: "images/office.jpg", Society: "images/society.jpg", School: "images/school.jpg", Factory: "images/factory.jpg" },
   steps: [
     { title: "Call karein",  text: "Phone ya WhatsApp par apni zaroorat batayein." },
     { title: "Site visit",   text: "Jagah dekh kar camera ki sahi position tay karte hain." },
