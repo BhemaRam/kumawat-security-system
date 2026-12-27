@@ -8,7 +8,25 @@ const setWa = (a, msg) => { a.href = waLink(msg); a.target = '_blank'; a.rel = '
 
 /* ---- content ---- */
 $$('[data-t]').forEach(e => e.textContent = e.dataset.t.split('.').reduce((o, k) => o[k], S));
-document.title = [`${S.brand} | CCTV Installation & Service`, S.city].filter(Boolean).join(", ");
+/* ---- hero: type hone wale shabd ---- */
+(() => {
+  const words = (S.hero.typing && S.hero.typing.length ? S.hero.typing : S.places);
+  const line = el('span', null, 'typer'), box = el('span', null, 'target'), word = el('span'), sr = el('span', words.join(', '), 'sr');
+  line.setAttribute('aria-hidden', 'true'); box.append(word, el('i')); line.append(box);
+  $('.hero h1').append(' ', sr, line);
+  if (calm) { let i = 0; word.textContent = words[0]; setInterval(() => word.textContent = words[++i % words.length], 2500); return; }
+  let w = 0, n = 0, del = false;
+  (function type() {
+    const full = words[w];
+    n += del ? -1 : 1; word.textContent = full.slice(0, n);
+    let wait = del ? 60 : 130;
+    box.classList.toggle('lock', !del && n === full.length);
+    if (!del && n === full.length) { del = true; wait = 2200; }
+    else if (del && n === 0) { del = false; w = (w + 1) % words.length; wait = 350; }
+    setTimeout(type, wait);
+  })();
+})();
+document.title = `${S.brand}: CCTV Installation & Service, ${S.city}`;
 $$('a.call').forEach(a => { a.href = 'tel:+91' + S.phone; if (!a.textContent) a.textContent = '📞 ' + S.phone; });
 $$('a.wa').forEach(a => setWa(a, 'Namaste, mujhe CCTV camera ke baare mein jaankari chahiye.'));
 for (let i = 0; i < 4; i++) S.brands.forEach(b => $('#marquee').append(el('span', b + '  ◉')));
@@ -27,7 +45,9 @@ S.services.forEach(s => {
   ic.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[s.icon] || ICONS.cam}</svg>`;
   const words = el('div'); words.append(el('h3', s.title), el('p', s.text)); c.append(ic, words); $('#cards').append(c);
 });
-S.places.forEach(p => { $('#places').append(el('div', p, 'tile')); $('#jagah').append(el('option', p)); });
+S.places.forEach(p => { const src = (S.placeImages || {})[p], tile = el('div', null, 'tile' + (src ? '' : ' nophoto')), im = el('img');
+  im.src = src || 'images/logo.png'; im.alt = src ? p + ' mein CCTV camera' : ''; im.loading = 'lazy';
+  tile.append(im, el('span', p)); $('#places').append(tile); $('#jagah').append(el('option', p)); });
 S.packages.forEach(p => {
   const c = el('article', null, 'pack' + (p.popular ? ' popular' : '')), ul = el('ul'), a = el('a', 'Quote lein', 'btn');
   if (p.popular) c.append(el('em', 'Popular'));
@@ -55,8 +75,31 @@ $('#form').addEventListener('submit', e => {
   window.open(waLink(`Namaste, CCTV quote chahiye.\nNaam: ${f.naam}\nMobile: ${f.phone}\nArea: ${f.area}\nJagah: ${f.jagah}\nCamera: ${f.camera}`), '_blank', 'noopener');
 });
 
-/* ---- FAQ ---- */
-S.faq.forEach(f => { const d = el('details'); d.append(el('summary', f.q), el('p', f.a)); $('#faqs').append(d); });
+/* ---- FAQ: left-right chalte buttons ---- */
+const rows = [0, 1, 2].map(r => {
+  const row = el('div', null, 'row'), track = el('div', null, 'track2');
+  for (let copy = 0; copy < 2; copy++) {
+    const set = el('div', null, 'set');
+    for (let n = 0; n < Math.max(6, S.faq.length); n++) {
+      const f = S.faq[(n + r) % S.faq.length], p = el('button', null, 'pill');
+      p.type = 'button'; p.append(el('span', f.q, 'q'), el('span', f.a, 'a'));
+      if (copy || r || n >= S.faq.length) { p.tabIndex = -1; p.setAttribute('aria-hidden', 'true'); }
+      p.onclick = () => {
+        const open = !p.classList.contains('open');
+        $$('.pill.open').forEach(x => x.classList.remove('open'));
+        p.classList.toggle('open', open);
+        if (open) { const b = p.getBoundingClientRect(); o.x += b.left + b.width / 2 - innerWidth / 2; }
+      };
+      set.append(p);
+    }
+    track.append(set);
+  }
+  row.append(track); $('#faqs').append(row);
+  const o = { row, track, dir: r % 2 ? 1 : -1, x: r * 160, hold: false };
+  row.onpointerenter = e => o.hold = e.pointerType === 'mouse';
+  row.onpointerleave = () => o.hold = false;
+  return o;
+});
 
 /* ---- camera slider ---- */
 const g2 = c => c.getContext('2d');
@@ -146,6 +189,18 @@ try {
   add(head, new THREE.SphereGeometry(.34, 32, 32), m(0x0a3a66, { metalness: .9, roughness: .08 }), 0, 0, 1.82);
   for (let i = 0; i < 12; i++) add(head, new THREE.SphereGeometry(.065, 12, 12), m(0x551018, { emissive: 0x330000 }), Math.cos(i / 12 * TAU) * .63, Math.sin(i / 12 * TAU) * .63, 1.76);
   led = add(head, new THREE.SphereGeometry(.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0xff4d5e }), .55, -.55, 1.72);
+  // logo: hood ki dono side par gola sticker
+  if (window.LOGO) {
+    const tex = new THREE.TextureLoader().load(window.LOGO);
+    if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+    for (const side of [1, -1]) {
+      const geo = new THREE.PlaneGeometry(2.25, .92, 1, 24), p = geo.attributes.position, R = 1.095;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), a = .46 + p.getY(i) / R; p.setXYZ(i, side * R * Math.cos(a), .06 + R * Math.sin(a), .25 - side * x); }
+      add(head, geo, mat);
+    }
+  }
   add(rig, new THREE.CylinderGeometry(.22, .22, 1.5, 24), grey, 0, -1.45, -.5);
   add(rig, new THREE.SphereGeometry(.4, 24, 24), grey, 0, -.95, -.5);
   add(rig, new THREE.CylinderGeometry(.75, .85, .3, 40), white, 0, -2.3, -.5);
@@ -159,11 +214,11 @@ addEventListener('pointermove', e => {
 });
 
 /* ---- dots: phone, ghar, list, camera, shield ---- */
-let dots, stepNow = -1, auto = !calm, stepAt = 0;
+let dots, stepNow = -1;
 const STEPS = S.steps;
 STEPS.forEach((s, i) => {
   const b = el('button', s.title); b.type = 'button';
-  b.onclick = () => { auto = false; showStep(i); };
+  b.onclick = () => { const sec = $('#steps'); scrollTo(0, sec.offsetTop + (sec.offsetHeight - innerHeight) * i / (STEPS.length - 1)); };
   $('#stepNav').append(b);
 });
 function showStep(i) {
@@ -198,14 +253,18 @@ try {
 } catch (e) { console.warn('Dots nahi chalenge:', e); }
 
 /* ---- scroll + animation loop ---- */
-const half = () => $('#marquee').scrollWidth / 2;
-let halfW = half(); addEventListener('load', () => halfW = half()); addEventListener('resize', () => halfW = half());
+const services = $('#services'), track = $('#cards');
+let travel = 0;
+const size = () => { travel = Math.max(0, track.scrollWidth - innerWidth); services.style.height = innerHeight + travel * 1.1 + 'px'; };
+size(); addEventListener('resize', size); addEventListener('load', size);
+const progress = s => { const r = s.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight || 1)); };
 const seen = e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
 let t0 = 0, mx = 0;
 function frame(ms) {
   const t = calm ? 1 : ms / 1000, dt = Math.min(.05, (ms - t0) / 1000) || .016; t0 = ms;
   $('.progress').style.transform = `scaleX(${scrollY / (document.body.scrollHeight - innerHeight) || 0})`;
-  if (!calm) { mx -= dt * 60; if (-mx > halfW) mx += halfW; $('#marquee').style.transform = `translateX(${mx}px)`; }
+  if (!calm) { mx -= dt * 60; const half = $('#marquee').scrollWidth / 2; if (-mx > half) mx += half; $('#marquee').style.transform = `translateX(${mx}px)`; }
+  track.style.transform = `translateX(${-progress(services) * travel}px)`;
   if (seen($('#home'))) {
     $('#clock').textContent = new Date().toLocaleTimeString('en-IN');
     if (hero) {
@@ -220,11 +279,10 @@ function frame(ms) {
   }
   if (seen(slider) && !calm) drawCam(cards[active], t);
   if (seen($('#monitor'))) feeds.forEach(f => drawFeed(f, t));
-  const sec = $('#steps');
-  if (auto && seen(sec) && ms - stepAt > 3500) { if (stepAt) showStep((stepNow + 1) % STEPS.length); stepAt = ms; }
-  const want = Math.max(0, stepNow);
+  const sec = $('#steps'), want = progress(sec) * (STEPS.length - 1);
+  showStep(Math.round(want));
   if (dots && seen(sec)) {
-    dots.at = calm ? want : lerp(dots.at, want, .08);
+    dots.at = calm ? Math.round(want) : lerp(dots.at, want, .12);
     const i = Math.min(Math.floor(dots.at), dots.shapes.length - 2);
     let k = clamp((dots.at - i - .2) / .6); k = k * k * (3 - 2 * k);
     const a = dots.shapes[i], b = dots.shapes[i + 1], burst = Math.sin(k * Math.PI) * 1.4, p = dots.geo.attributes.position.array;
@@ -236,8 +294,12 @@ function frame(ms) {
     dots.pts.rotation.y = Math.sin(t * .5) * .3 + mouse.x * .5;
     dots.r.render(dots.scene, dots.cam);
   }
+  rows.forEach(o => {
+    const w = o.track.firstChild.offsetWidth;
+    if (!calm && !o.hold && !o.row.querySelector('.open')) o.x += o.dir * dt * 50;
+    o.x = ((o.x % w) + w) % w; o.track.style.transform = `translateX(${-o.x}px)`;
+  });
   requestAnimationFrame(frame);
 }
-showStep(0);
 requestAnimationFrame(frame);
 })();

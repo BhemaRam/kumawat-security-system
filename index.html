@@ -3,17 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kumavat Security System | CCTV Installation &amp; Service</title>
-<link rel="icon" href="images/icon.png">
-<link rel="apple-touch-icon" href="images/icon.png">
-<meta property="og:title" content="Kumavat Security System | CCTV Installation &amp; Service">
+<title>Kumavat Security System: CCTV Installation &amp; Service</title>
 <meta name="description" content="Kumavat Security System: CCTV camera installation, repair aur AMC. Quote ke liye call ya WhatsApp karein.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
 <header>
-  <a href="#home" class="logo"><img src="images/logo.jpg" alt="Kumavat Security System" width="505" height="205"></a>
+  <a href="#home" class="logo"><img src="images/logo.png" alt="Kumavat Security System" width="505" height="205"></a>
   <nav><a href="#services">Services</a><a href="#cameras">Cameras</a><a href="#packages">Packages</a><a href="#faq">FAQ</a></nav>
   <a href="#quote" class="btn small">Quote lein</a>
 </header>
@@ -22,13 +19,12 @@
     <canvas id="cam3d" aria-label="3D CCTV camera, ghumane ke liye pakad kar kheenchein"></canvas>
     <div class="hud" aria-hidden="true"><span class="rec">● REC</span><span id="clock"></span></div>
     <div class="copy">
-      <p class="kicker">Kumavat CCTV Wala</p>
+      <p class="kicker"><span data-t="city"></span> mein CCTV service</p>
       <h1 data-t="hero.title"></h1>
       <p data-t="hero.text"></p>
       <div class="row-btn"><a class="btn call">Call karein</a><a class="btn ghost wa">WhatsApp</a></div>
     </div>
   </section>
-  <section class="about"><img src="images/poster.jpg" alt="Kumavat CCTV Wala: camera installation, live monitoring, DVR/NVR setup aur service. Phone 9408194936" width="640" height="640" loading="lazy"></section>
   <div class="strip"><p class="sr">Brands</p><div id="marquee"></div></div>
   <section class="hscroll" id="services"><div class="pin">
     <h2>Hamari <em>services</em></h2><div id="cards" class="track"></div>
@@ -82,6 +78,7 @@
   </section>
 </main>
 <footer>
+  <img class="flogo" src="images/logo.png" alt="" width="505" height="205">
   <b data-t="brand"></b>
   <p><a class="call"></a></p><p data-t="city"></p><p data-t="address"></p><p data-t="timing"></p>
   <small>Brand ke naam unke apne maalikon ke hain.</small>
@@ -89,6 +86,7 @@
 <div class="dock"><a class="btn call">📞 Call</a><a class="btn wa">WhatsApp</a></div>
 <script src="three.min.js"></script>
 <script src="config.js"></script>
+<script src="logo-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

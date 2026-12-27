@@ -1,13 +1,13 @@
 /* ====== APNA DATA YAHAN BADLO ====== */
 window.SITE = {
   brand: "Kumavat Security System",                    // business ka naam
-  city: "",                  // shehar / area
-  phone: "9408194936",
-  whatsapp: "919408194936",              // 91 + number
+  city: "Aapka Shehar",                  // shehar / area
+  phone: "8560049676",
+  whatsapp: "918560049676",              // 91 + number
   timing: "",                            // jaise "Somvaar se Shanivaar, 10 se 7" (khali = nahi dikhega)
   address: "",                           // khali = nahi dikhega
   brands: ["Hikvision", "Dahua", "D-Link", "CP Plus", "Honeywell", "aur bhi"],
-  hero: { title: "Aapki nazar, har waqt", text: "Ghar, dukaan aur office ke liye CCTV camera installation aur service." },
+  hero: { title: "Aapki nazar, har waqt", text: "Ghar, dukaan aur office ke liye CCTV camera installation aur service.", typing: ["Ghar", "Dukaan", "Office", "Society", "School", "Factory"] },
   services: [
     { icon: "cam",   title: "CCTV Installation", text: "Camera, wiring, DVR/NVR aur setting, poora kaam." },
     { icon: "tool",  title: "Repair & Service",  text: "Band camera, dhundhli video ya recording ki dikkat." },
@@ -25,6 +25,8 @@ window.SITE = {
     { kind: "solar",  title: "4G / Solar",    text: "Jahan bijli ya broadband na ho: khet, site." }
   ],
   places: ["Ghar", "Dukaan", "Office", "Society", "School", "Factory"],
+  // "Kahan lagate hain" ki photos. Jiski photo nahi, wahan logo dikhega.
+  placeImages: { Ghar: "images/ghar.jpg", Dukaan: "images/dukaan.jpg", Society: "images/society.jpg", School: "images/school.jpg", Factory: "images/factory.jpg" },
   steps: [
     { title: "Call karein",  text: "Phone ya WhatsApp par apni zaroorat batayein." },
     { title: "Site visit",   text: "Jagah dekh kar camera ki sahi position tay karte hain." },
